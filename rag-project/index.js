@@ -2,7 +2,7 @@ import "dotenv/config";
 import {getLLMResponse} from "./src/llm.js";
 import {getVectorStore} from "./src/pinecone.js";
 
-let question = "Explain how perfomance reviews are done in Sheriys company?";
+let question = "Explain how perfomance reviews are done in Novabyte company?";
 
 const vectorStore = await getVectorStore();
 
