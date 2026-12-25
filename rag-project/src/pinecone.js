@@ -1,18 +1,22 @@
+import "dotenv/config";
 import { Pinecone } from '@pinecone-database/pinecone';
+import { PineconeEmbeddings, PineconeStore } from "@langchain/pinecone";
+
+export const embeddings = new PineconeEmbeddings({
+    model: "multilingual-e5-large",
+});
 
 const pc = new Pinecone({
     apiKey: process.env.PINECONE_API_KEY,
 });
 
-await pc.indexes.create({
-  name: 'company-policy',
-  schema: {
-    fields: {
-      chunk_text: { type: 'string', fullTextSearch: { language: 'en' }, embed: {} },
-    },
-  },
-  waitUntilReady: true,
-  suppressConflicts: true,
-});
+export const pinecodeIndex = pc.Index(process.env.PINECONE_INDEX);
 
-const index = pc.index({ name: 'company-policy', namespace: '__default__' });
+export const namespace = "novabyte-policy";
+
+export const getVectorStore = async () => {
+    return await PineconeStore.fromExistingIndex(embeddings, {
+        pineconeIndex: pinecodeIndex,
+        namespace: namespace,
+    });
+}
