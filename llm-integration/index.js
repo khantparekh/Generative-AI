@@ -26,4 +26,6 @@ while(true){
     for await (const chunk of response){
         stdout.write(chunk.content);
     }
+
+    stdout.write("\n\n");
 }
